@@ -22,10 +22,11 @@ func UnaryRecoverPanicInterceptor(log *zerolog.Logger) grpc.UnaryServerIntercept
 				log.Error().
 					Str("panic", fmt.Sprintf("%v", r)).
 					Bytes("stack", debug.Stack()).
-					Msg("panic recoverd")
+					Msg("panic recovered")
 				err = status.Error(codes.Internal, "internal server error")
 			}
 		}()
+		
 		return handler(ctx, req)
 	}
 }
@@ -55,7 +56,7 @@ func LoggingInterceptor(log *zerolog.Logger) grpc.UnaryServerInterceptor {
 				Str("grpc_type", "unary").
 				Int("status_code", int(statusCode)).
 				Str("status_text", statusCode.String()).
-				Msg("recieved a grpc request")
+				Msg("received a grpc request")
 		}()
 
 		grpc.ChainUnaryInterceptor()

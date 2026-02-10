@@ -26,3 +26,4 @@ func TaskVerifyEmail(username string) (*asynq.Task, error) {
 	}
 	return asynq.NewTask(TypeEmailVerify, payload, opts...), nil
 }
+

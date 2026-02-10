@@ -7,7 +7,7 @@ import "rpc_login_user.proto";
 import "rpc_update_user.proto";
 import "google/api/annotations.proto";
 
-option go_package="github.com/0xOnah/bank/pb";
+option go_package="github.com/iamonah/bank/pb";
 
 service UserService {
     rpc CreateUser(CreateUserRequest) returns (CreateUserResponse){

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/0xOnah/bank/internal/sdk/util"
+	"github.com/iamonah/bank/internal/sdk/util"
 	"github.com/stretchr/testify/require"
 )
 

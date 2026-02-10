@@ -33,7 +33,7 @@ COPY ./internal/db/migrate.go ./internal/db/migrate.go
 COPY ./internal/db/migrations ./internal/db/migrations
 COPY ./internal/db/repo ./internal/db/repo
 COPY ./internal/db/sqlc ./internal/db/sqlc
-COPY ./internal/entity ./internal/entity
+COPY ./internal/models ./internal/models
 COPY ./internal/sdk ./internal/sdk
 COPY ./internal/service/ ./internal/service/
 COPY ./internal/transport/grpc ./internal/transport/grpc

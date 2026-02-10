@@ -4,16 +4,16 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/0xOnah/bank/internal/db/repo"
-	"github.com/0xOnah/bank/internal/sdk/auth"
-	"github.com/0xOnah/bank/pb"
+	"github.com/iamonah/bank/internal/db/repo"
+	"github.com/iamonah/bank/internal/sdk/auth"
+	"github.com/iamonah/bank/pb"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 func (uh *UserHandler) UpdateUser(ctx context.Context, req *pb.UpdateUserRequest) (*pb.UpdateUserResponse, error) {
-	authPayload, err := uh.authenication(ctx)
+	authPayload, err := uh.authentication(ctx)
 	if err != nil {
 		return nil, status.Error(codes.PermissionDenied, err.Error())
 	}

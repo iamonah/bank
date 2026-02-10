@@ -3,18 +3,18 @@ package grpctransport
 import (
 	"context"
 
-	"github.com/0xOnah/bank/internal/db/repo"
-	"github.com/0xOnah/bank/internal/entity"
-	"github.com/0xOnah/bank/internal/sdk/auth"
-	"github.com/0xOnah/bank/internal/sdk/jobs"
-	"github.com/0xOnah/bank/internal/sdk/logger"
-	"github.com/0xOnah/bank/internal/service"
-	"github.com/0xOnah/bank/pb"
+	"github.com/iamonah/bank/internal/db/repo"
+	"github.com/iamonah/bank/internal/models"
+	"github.com/iamonah/bank/internal/sdk/auth"
+	"github.com/iamonah/bank/internal/sdk/jobs"
+	"github.com/iamonah/bank/internal/sdk/logger"
+	"github.com/iamonah/bank/internal/service"
+	"github.com/iamonah/bank/pb"
 	"github.com/rs/zerolog"
 )
 
 type userService interface {
-	CreateUser(ctx context.Context, cu service.CreateUserInput) (entity.User, error)
+	CreateUser(ctx context.Context, cu service.CreateUserInput) (models.User, error)
 	Login(ctx context.Context, lg service.Logininput) (*service.AuthResult, error)
 	RenewAccessToken(ctx context.Context, refreshToken string) (service.RenewAccessToken, error)
 }

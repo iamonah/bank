@@ -3,7 +3,7 @@ syntax = "proto3";
 package pb;
 import "users.proto";
 import "google/protobuf/timestamp.proto";
-option go_package="github.com/0xOnah/bank/pb";
+option go_package="github.com/iamonah/bank/pb";
 
 
 message LoginUserRequest{

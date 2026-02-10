@@ -42,8 +42,8 @@ func (jt *JWTMaker) GenerateToken(username string, duration time.Duration) (stri
 }
 
 func (jt *JWTMaker) VerifyToken(token string) (*Payload, error) {
-	payload := Payload{}
-	parsedToken, err := jwt.ParseWithClaims(token, &payload, func(t *jwt.Token) (interface{}, error) {
+	payload := &Payload{}
+	parsedToken, err := jwt.ParseWithClaims(token, payload, func(t *jwt.Token) (interface{}, error) {
 		if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
 			return nil, fmt.Errorf("unexpected signing method: %v", t.Header["alg"])
 		}
@@ -56,8 +56,11 @@ func (jt *JWTMaker) VerifyToken(token string) (*Payload, error) {
 		}
 		return nil, fmt.Errorf("token validation failed")
 	}
-	if !parsedToken.Valid {
-		return nil, ErrInvalidToken
+
+	payload, ok := parsedToken.Claims.(*Payload)
+	if !ok {
+		return nil, errors.New("invalid token")
 	}
-	return &payload, nil
+
+	return payload, nil
 }

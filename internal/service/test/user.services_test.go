@@ -10,24 +10,24 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/0xOnah/bank/internal/config"
-	mockdb "github.com/0xOnah/bank/internal/db/mock"
-	"github.com/0xOnah/bank/internal/entity"
-	"github.com/0xOnah/bank/internal/sdk/auth"
-	"github.com/0xOnah/bank/internal/service"
-	httptransport "github.com/0xOnah/bank/internal/transport/http"
+	"github.com/iamonah/bank/internal/config"
+	mockdb "github.com/iamonah/bank/internal/db/mock"
+	"github.com/iamonah/bank/internal/models"
+	"github.com/iamonah/bank/internal/sdk/auth"
+	"github.com/iamonah/bank/internal/service"
+	httptransport "github.com/iamonah/bank/internal/transport/http"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
 )
 
 type createUserTest struct {
-	arg      entity.User
+	arg      models.User
 	password string
 }
 
 // arg user called at runtime
 func (cr createUserTest) Matches(x any) bool {
-	arg, ok := x.(entity.User)
+	arg, ok := x.(models.User)
 	if !ok {
 		return false
 	}
@@ -46,12 +46,12 @@ func (cr createUserTest) String() string {
 	return fmt.Sprintf("matches arg %v and password %v", cr.arg, cr.password)
 }
 
-func EqCreateUser(arg entity.User, password string) gomock.Matcher {
+func EqCreateUser(arg models.User, password string) gomock.Matcher {
 	return createUserTest{arg: arg, password: password}
 }
 
 func TestCreateUser(t *testing.T) {
-	user, err := entity.NewUser("hector", "secret12345", "hector king", "hector@gmail.com")
+	user, err := models.NewUser("hector", "secret12345", "hector king", "hector@gmail.com")
 	require.NoError(t, err)
 
 	type TestCases []struct {

@@ -31,7 +31,6 @@ It follows **Clean Architecture** principles to ensure maintainability, testabil
 
 ## 🏗️ Architecture
 
-
 - **Transport Layer** – Handles HTTP routes and gRPC endpoints.  
 - **Service Layer** – Contains business logic and orchestrates workflows.  
 - **Repository Layer** – Interfaces with the database using `sqlc`.  
@@ -65,15 +64,15 @@ docker-compose up --build
 
 ### 3️⃣ Run Tests
 
-```bash 
+```bash
 make test
 ```
 
-
+---
 
 ## 📦 CI/CD
 
-### This project uses GitHub Actions for:
+### This project uses GitHub Actions for
 
 - **Automated tests on each push or pull request**
 - **Linting and static code analysis**

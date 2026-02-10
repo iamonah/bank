@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/0xOnah/bank/internal/config"
+	"github.com/iamonah/bank/internal/config"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/pkgerrors"
 )

@@ -3,11 +3,11 @@ package grpctransport
 import (
 	"context"
 
-	"github.com/0xOnah/bank/internal/db/sqlc"
-	"github.com/0xOnah/bank/internal/sdk/jobs"
-	"github.com/0xOnah/bank/internal/service"
-	"github.com/0xOnah/bank/internal/transport/sdk/errorutil"
-	"github.com/0xOnah/bank/pb"
+	"github.com/iamonah/bank/internal/db/sqlc"
+	"github.com/iamonah/bank/internal/sdk/jobs"
+	"github.com/iamonah/bank/internal/service"
+	"github.com/iamonah/bank/internal/transport/sdk/errorutil"
+	"github.com/iamonah/bank/pb"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
