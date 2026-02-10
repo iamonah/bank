@@ -21,9 +21,9 @@ func NewEntryService(repo EntryRepository) *EntryService {
 	return &EntryService{entryRepo: repo}
 }
 func (e *EntryService) CreateEntry(ctx context.Context, arg models.CreateEntryInput) (models.Entry, error) {
-	_, err := e.entryRepo.CreateEntry(ctx, arg)
+	entry, err := e.entryRepo.CreateEntry(ctx, arg)
 	if err != nil {
 		return models.Entry{}, errorutil.NewAppError(errorutil.ErrInternal, "internal error", err)
 	}
-	return models.Entry{}, nil
+	return entry, nil
 }
