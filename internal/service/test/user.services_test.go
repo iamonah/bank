@@ -64,10 +64,10 @@ func TestCreateUser(t *testing.T) {
 		{
 			name: "OK: User Created",
 			body: map[string]string{
-				"phonenumber": user.Username,
-				"password":    "secret12345",
-				"fullname":    user.FullName,
-				"email":       user.Email.String(),
+				"username": user.Username,
+				"password": "secret12345",
+				"fullname": user.FullName,
+				"email":    user.Email.String(),
 			},
 			buildStubs: func(repo *mockdb.MockUserRepository) {
 				repo.EXPECT().CreateUser(gomock.Any(), EqCreateUser(user, "secret12345")).Times(1).Return(&user, nil)
