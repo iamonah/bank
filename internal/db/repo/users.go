@@ -6,8 +6,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/0xOnah/bank/internal/db/sqlc"
-	"github.com/0xOnah/bank/internal/entity"
+	"github.com/iamonah/bank/internal/db/sqlc"
+	"github.com/iamonah/bank/internal/models"
 )
 
 type UserRepo struct {
@@ -19,12 +19,12 @@ func NewUserRepo(db *sqlc.SQLStore) *UserRepo {
 		db: db,
 	}
 }
-func ToUser(u *sqlc.User) (*entity.User, error) {
-	email, err := entity.NewEmail(u.Email)
+func ToUser(u *sqlc.User) (*models.User, error) {
+	email, err := models.NewEmail(u.Email)
 	if err != nil {
 		return nil, err
 	}
-	return &entity.User{
+	return &models.User{
 		Username:          u.Username,
 		HashedPassword:    u.HashedPassword,
 		Email:             email,
@@ -33,7 +33,7 @@ func ToUser(u *sqlc.User) (*entity.User, error) {
 		PasswordChangedAt: u.PasswordChangedAt,
 	}, nil
 }
-func (ur *UserRepo) CreateUser(ctx context.Context, arg entity.User) (*entity.User, error) {
+func (ur *UserRepo) CreateUser(ctx context.Context, arg models.User) (*models.User, error) {
 	user, err := ur.db.CreateUser(ctx, sqlc.CreateUserParams{
 		Username:       arg.Username,
 		HashedPassword: arg.HashedPassword,
@@ -48,7 +48,7 @@ func (ur *UserRepo) CreateUser(ctx context.Context, arg entity.User) (*entity.Us
 
 }
 
-func (ur *UserRepo) GetUser(ctx context.Context, username string) (*entity.User, error) {
+func (ur *UserRepo) GetUser(ctx context.Context, username string) (*models.User, error) {
 	user, err := ur.db.GetUser(ctx, username)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
@@ -73,7 +73,7 @@ func deref(s *string) string {
 	}
 	return ""
 }
-func (ur *UserRepo) UpdateUser(ctx context.Context, arg UpdateUserParams) (*entity.User, error) {
+func (ur *UserRepo) UpdateUser(ctx context.Context, arg UpdateUserParams) (*models.User, error) {
 	user, err := ur.db.UpdateUser(ctx, sqlc.UpdateUserParams{
 		FullName: sql.NullString{
 			String: deref(arg.FullName),

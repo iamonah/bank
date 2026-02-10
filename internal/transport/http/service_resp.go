@@ -3,7 +3,7 @@ package httptransport
 import (
 	"time"
 
-	"github.com/0xOnah/bank/internal/entity"
+	"github.com/iamonah/bank/internal/models"
 )
 
 type AccountResp struct {
@@ -28,7 +28,7 @@ type Entry struct {
 	CreatedAt time.Time `json:"created_at"`
 }
 
-func toAccountsResp(acc []*entity.Account) []*AccountResp {
+func toAccountsResp(acc []*models.Account) []*AccountResp {
 	var accounts []*AccountResp
 	for _, v := range acc {
 		account := AccountResp{

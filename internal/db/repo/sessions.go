@@ -5,9 +5,9 @@ import (
 	"database/sql"
 	"errors"
 
-	"github.com/0xOnah/bank/internal/db/sqlc"
-	"github.com/0xOnah/bank/internal/entity"
 	"github.com/google/uuid"
+	"github.com/iamonah/bank/internal/db/sqlc"
+	"github.com/iamonah/bank/internal/models"
 )
 
 var (
@@ -19,8 +19,8 @@ type sessionRepo struct {
 	db *sqlc.SQLStore
 }
 
-func toEntitySession(s *sqlc.Session) *entity.Session {
-	return &entity.Session{
+func toEntitySession(s *sqlc.Session) *models.Session {
+	return &models.Session{
 		ID:           s.ID,
 		Username:     s.Username,
 		RefreshToken: s.RefreshToken,
@@ -36,7 +36,7 @@ func NewSessionRepo(db *sqlc.SQLStore) *sessionRepo {
 	return &sessionRepo{db: db}
 }
 
-func (s *sessionRepo) CreateSession(ctx context.Context, arg entity.Session) (*entity.Session, error) {
+func (s *sessionRepo) CreateSession(ctx context.Context, arg models.Session) (*models.Session, error) {
 	result, err := s.db.CreateSession(ctx, sqlc.CreateSessionParams{
 		ID:           arg.ID,
 		Username:     arg.Username,
@@ -49,7 +49,7 @@ func (s *sessionRepo) CreateSession(ctx context.Context, arg entity.Session) (*e
 	return toEntitySession(result), err
 }
 
-func (s *sessionRepo) GetSession(ctx context.Context, id uuid.UUID) (*entity.Session, error) {
+func (s *sessionRepo) GetSession(ctx context.Context, id uuid.UUID) (*models.Session, error) {
 	session, err := s.db.GetSession(ctx, id)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {

@@ -7,18 +7,18 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/0xOnah/bank/internal/entity"
-	"github.com/0xOnah/bank/internal/sdk/auth"
-	"github.com/0xOnah/bank/internal/sdk/netutil"
-	"github.com/0xOnah/bank/internal/sdk/util"
-	"github.com/0xOnah/bank/internal/service"
-	"github.com/0xOnah/bank/internal/transport/sdk/errorutil"
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
+	"github.com/iamonah/bank/internal/models"
+	"github.com/iamonah/bank/internal/sdk/auth"
+	"github.com/iamonah/bank/internal/sdk/netutil"
+	"github.com/iamonah/bank/internal/sdk/util"
+	"github.com/iamonah/bank/internal/service"
+	"github.com/iamonah/bank/internal/transport/sdk/errorutil"
 )
 
 type userService interface {
-	CreateUser(ctx context.Context, cr service.CreateUserInput) (entity.User, error)
+	CreateUser(ctx context.Context, cr service.CreateUserInput) (models.User, error)
 	Login(ctx context.Context, lg service.Logininput) (*service.AuthResult, error)
 	RenewAccessToken(ctx context.Context, refreshToken string) (service.RenewAccessToken, error)
 }
@@ -41,7 +41,7 @@ type userResp struct {
 	FullName string `json:"fullname" binding:"required"`
 }
 
-func (ur userReq) ToUserResponse(u entity.User) userResp {
+func (ur userReq) ToUserResponse(u models.User) userResp {
 	return userResp{
 		Username: u.Username,
 		Email:    u.Email.String(),

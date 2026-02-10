@@ -3,16 +3,16 @@ package repo
 import (
 	"context"
 
-	"github.com/0xOnah/bank/internal/db/sqlc"
-	"github.com/0xOnah/bank/internal/entity"
+	"github.com/iamonah/bank/internal/db/sqlc"
+	"github.com/iamonah/bank/internal/models"
 )
 
 type entryRepo struct {
 	db sqlc.SQLStore
 }
 
-func toEntityEntry(e *sqlc.Entry) entity.Entry {
-	return entity.Entry{
+func toEntityEntry(e *sqlc.Entry) models.Entry {
+	return models.Entry{
 		ID:        e.ID,
 		AccountID: e.AccountID,
 		Amount:    e.Amount,
@@ -24,7 +24,7 @@ func NewEntryRepo(db sqlc.SQLStore) *entryRepo {
 	return &entryRepo{db: db}
 }
 
-func (r *entryRepo) CreateEntry(ctx context.Context, arg entity.CreateEntryInput) (entity.Entry, error) {
+func (r *entryRepo) CreateEntry(ctx context.Context, arg models.CreateEntryInput) (models.Entry, error) {
 	result, err := r.db.CreateEntry(ctx, sqlc.CreateEntryParams{
 		AccountID: arg.AccountID,
 		Amount:    arg.Amount,
@@ -32,12 +32,12 @@ func (r *entryRepo) CreateEntry(ctx context.Context, arg entity.CreateEntryInput
 	return toEntityEntry(result), err
 }
 
-func (r *entryRepo) GetEntry(ctx context.Context, id int64) (entity.Entry, error) {
+func (r *entryRepo) GetEntry(ctx context.Context, id int64) (models.Entry, error) {
 	result, err := r.db.GetEntry(ctx, id)
 	return toEntityEntry(result), err
 }
 
-func (r *entryRepo) ListEntries(ctx context.Context, arg entity.ListEntriesInput) ([]entity.Entry, error) {
+func (r *entryRepo) ListEntries(ctx context.Context, arg models.ListEntriesInput) ([]models.Entry, error) {
 	results, err := r.db.ListEntries(ctx, sqlc.ListEntriesParams{
 		AccountID: arg.AccountID,
 		Limit:     arg.Limit,
@@ -46,7 +46,7 @@ func (r *entryRepo) ListEntries(ctx context.Context, arg entity.ListEntriesInput
 	if err != nil {
 		return nil, err
 	}
-	entries := make([]entity.Entry, 0, len(results))
+	entries := make([]models.Entry, 0, len(results))
 	for _, e := range results {
 		entries = append(entries, toEntityEntry(e))
 	}

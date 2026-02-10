@@ -6,9 +6,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/0xOnah/bank/internal/db/repo"
-	"github.com/0xOnah/bank/internal/entity"
 	"github.com/hibiken/asynq"
+	"github.com/iamonah/bank/internal/db/repo"
+	"github.com/iamonah/bank/internal/models"
 	"github.com/rs/zerolog"
 )
 
@@ -23,7 +23,7 @@ type TaskProcessor interface {
 }
 
 type UserStore interface {
-	GetUser(ctx context.Context, username string) (*entity.User, error)
+	GetUser(ctx context.Context, username string) (*models.User, error)
 }
 
 type WorkerService struct {

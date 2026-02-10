@@ -7,21 +7,21 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/0xOnah/bank/doc"
-	"github.com/0xOnah/bank/internal/config"
-	"github.com/0xOnah/bank/internal/db"
-	"github.com/0xOnah/bank/internal/db/repo"
-	"github.com/0xOnah/bank/internal/db/sqlc"
-	"github.com/0xOnah/bank/internal/sdk/auth"
-	"github.com/0xOnah/bank/internal/sdk/jobs"
-	"github.com/0xOnah/bank/internal/sdk/logger"
-	"github.com/0xOnah/bank/internal/service"
-	grpctransport "github.com/0xOnah/bank/internal/transport/grpc"
-	httptransport "github.com/0xOnah/bank/internal/transport/http"
-	"github.com/0xOnah/bank/internal/transport/sdk/middleware"
-	"github.com/0xOnah/bank/pb"
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"github.com/hibiken/asynq"
+	"github.com/iamonah/bank/doc"
+	"github.com/iamonah/bank/internal/config"
+	"github.com/iamonah/bank/internal/db"
+	"github.com/iamonah/bank/internal/db/repo"
+	"github.com/iamonah/bank/internal/db/sqlc"
+	"github.com/iamonah/bank/internal/sdk/auth"
+	"github.com/iamonah/bank/internal/sdk/jobs"
+	"github.com/iamonah/bank/internal/sdk/logger"
+	"github.com/iamonah/bank/internal/service"
+	grpctransport "github.com/iamonah/bank/internal/transport/grpc"
+	httptransport "github.com/iamonah/bank/internal/transport/http"
+	"github.com/iamonah/bank/internal/transport/sdk/middleware"
+	"github.com/iamonah/bank/pb"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 	"google.golang.org/grpc"
@@ -120,12 +120,11 @@ func RunHttpServer(
 }
 
 func RunGatewayServer(
-	config config.Config,
-	store *sqlc.SQLStore,
-	tokenMaker auth.Authenticator,
+	config config.Config, 
+	store *sqlc.SQLStore, 
+	tokenMaker auth.Authenticator, 
 	log *zerolog.Logger,
 	taskqueue jobs.TaskDistributor,
-
 ) {
 	ur := repo.NewUserRepo(store)
 	sr := repo.NewSessionRepo(store)

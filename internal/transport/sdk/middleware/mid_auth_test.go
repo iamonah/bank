@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/0xOnah/bank/internal/sdk/auth"
 	"github.com/gin-gonic/gin"
+	"github.com/iamonah/bank/internal/sdk/auth"
 	"github.com/stretchr/testify/require"
 )
 

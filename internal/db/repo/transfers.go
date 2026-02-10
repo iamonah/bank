@@ -3,8 +3,8 @@ package repo
 import (
 	"context"
 
-	"github.com/0xOnah/bank/internal/db/sqlc"
-	"github.com/0xOnah/bank/internal/entity"
+	"github.com/iamonah/bank/internal/db/sqlc"
+	"github.com/iamonah/bank/internal/models"
 )
 
 type transferRepo struct {
@@ -15,22 +15,22 @@ func NewTransferRepo(db *sqlc.SQLStore) *transferRepo {
 	return &transferRepo{db: db}
 }
 
-func NewAccountResp(acc *sqlc.Account) *entity.Account {
+func NewAccountResp(acc *sqlc.Account) *models.Account {
 	if acc == nil {
 		return nil
 	}
-	return &entity.Account{
+	return &models.Account{
 		ID:       acc.ID,
 		Owner:    acc.Owner,
 		Balance:  acc.Balance,
 		Currency: acc.Currency,
 	}
 }
-func NewTransfResp(trans *sqlc.Transfer) *entity.Transfer {
+func NewTransfResp(trans *sqlc.Transfer) *models.Transfer {
 	if trans == nil {
 		return nil
 	}
-	return &entity.Transfer{
+	return &models.Transfer{
 		ID:            trans.ID,
 		FromAccountID: trans.FromAccountID,
 		ToAccountID:   trans.ToAccountID,
@@ -39,11 +39,11 @@ func NewTransfResp(trans *sqlc.Transfer) *entity.Transfer {
 	}
 }
 
-func NewEntryResp(entry *sqlc.Entry) *entity.Entry {
+func NewEntryResp(entry *sqlc.Entry) *models.Entry {
 	if entry == nil {
 		return nil
 	}
-	return &entity.Entry{
+	return &models.Entry{
 		ID:        entry.ID,
 		AccountID: entry.AccountID,
 		Amount:    entry.Amount,
@@ -51,8 +51,8 @@ func NewEntryResp(entry *sqlc.Entry) *entity.Entry {
 	}
 }
 
-func NewTransferTxResponse(txResult *sqlc.TransferTxResult) *entity.TransferTxResult {
-	return &entity.TransferTxResult{
+func NewTransferTxResponse(txResult *sqlc.TransferTxResult) *models.TransferTxResult {
+	return &models.TransferTxResult{
 		Transfer:    NewTransfResp(txResult.Transfer),
 		FromAccount: NewAccountResp(txResult.FromAccount),
 		ToAccount:   NewAccountResp(txResult.ToAccount),
@@ -61,7 +61,7 @@ func NewTransferTxResponse(txResult *sqlc.TransferTxResult) *entity.TransferTxRe
 	}
 }
 
-func (r *transferRepo) CreateTransferTX(ctx context.Context, arg entity.CreateTransferInput) (*entity.TransferTxResult, error) {
+func (r *transferRepo) CreateTransferTX(ctx context.Context, arg models.CreateTransferInput) (*models.TransferTxResult, error) {
 	result, err := r.db.TransferTx(ctx, sqlc.TransferTxParams{
 		FromAccountID: arg.FromAccountID,
 		ToAccountID:   arg.ToAccountID,
@@ -70,7 +70,7 @@ func (r *transferRepo) CreateTransferTX(ctx context.Context, arg entity.CreateTr
 	return NewTransferTxResponse(result), err
 }
 
-func (r *transferRepo) CreateTransfer(ctx context.Context, arg entity.CreateTransferInput) (*entity.Transfer, error) {
+func (r *transferRepo) CreateTransfer(ctx context.Context, arg models.CreateTransferInput) (*models.Transfer, error) {
 	result, err := r.db.CreateTransfer(ctx, sqlc.CreateTransferParams{
 		FromAccountID: arg.FromAccountID,
 		ToAccountID:   arg.ToAccountID,
@@ -79,12 +79,12 @@ func (r *transferRepo) CreateTransfer(ctx context.Context, arg entity.CreateTran
 	return toEntityTransfer(result), err
 }
 
-func (r *transferRepo) GetTransfer(ctx context.Context, id int64) (*entity.Transfer, error) {
+func (r *transferRepo) GetTransfer(ctx context.Context, id int64) (*models.Transfer, error) {
 	result, err := r.db.GetTransfer(ctx, id)
 	return toEntityTransfer(result), err
 }
 
-func (r *transferRepo) ListTransfers(ctx context.Context, arg entity.ListTransfersInput) ([]*entity.Transfer, error) {
+func (r *transferRepo) ListTransfers(ctx context.Context, arg models.ListTransfersInput) ([]*models.Transfer, error) {
 	results, err := r.db.ListTransfers(ctx, sqlc.ListTransfersParams{
 		FromAccountID: arg.FromAccountID,
 		ToAccountID:   arg.ToAccountID,
@@ -94,15 +94,15 @@ func (r *transferRepo) ListTransfers(ctx context.Context, arg entity.ListTransfe
 	if err != nil {
 		return nil, err
 	}
-	transfers := make([]*entity.Transfer, 0, len(results))
+	transfers := make([]*models.Transfer, 0, len(results))
 	for _, t := range results {
 		transfers = append(transfers, toEntityTransfer(t))
 	}
 	return transfers, nil
 }
 
-func toEntityTransfer(t *sqlc.Transfer) *entity.Transfer {
-	return &entity.Transfer{
+func toEntityTransfer(t *sqlc.Transfer) *models.Transfer {
+	return &models.Transfer{
 		ID:            t.ID,
 		FromAccountID: t.FromAccountID,
 		ToAccountID:   t.ToAccountID,

@@ -4,16 +4,16 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/0xOnah/bank/internal/entity"
-	"github.com/0xOnah/bank/internal/sdk/auth"
-	"github.com/0xOnah/bank/internal/sdk/util"
-	"github.com/0xOnah/bank/internal/transport/sdk/errorutil"
-	"github.com/0xOnah/bank/internal/transport/sdk/middleware"
 	"github.com/gin-gonic/gin"
+	"github.com/iamonah/bank/internal/models"
+	"github.com/iamonah/bank/internal/sdk/auth"
+	"github.com/iamonah/bank/internal/sdk/util"
+	"github.com/iamonah/bank/internal/transport/sdk/errorutil"
+	"github.com/iamonah/bank/internal/transport/sdk/middleware"
 )
 
 type TransferService interface {
-	CreateTransferTX(ctx context.Context, arg entity.CreateTransferInput, username string, currency string) (*entity.TransferTxResult, error)
+	CreateTransferTX(ctx context.Context, arg models.CreateTransferInput, username string, currency string) (*models.TransferTxResult, error)
 }
 type TransferHandler struct {
 	tranServ TransferService
@@ -44,7 +44,7 @@ func (t *TransferHandler) CreateTransfer(ctx *gin.Context) {
 	ctx.ClientIP()
 	payload := ctx.MustGet(middleware.AuthorizationPayLoadKey).(*auth.Payload)
 
-	arg := entity.CreateTransferInput{
+	arg := models.CreateTransferInput{
 		FromAccountID: req.FromAccountID,
 		ToAccountID:   req.ToAccountID,
 		Amount:        req.Amount,

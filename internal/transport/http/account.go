@@ -6,19 +6,19 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/0xOnah/bank/internal/entity"
-	"github.com/0xOnah/bank/internal/sdk/auth"
-	"github.com/0xOnah/bank/internal/sdk/util"
-	"github.com/0xOnah/bank/internal/service"
-	"github.com/0xOnah/bank/internal/transport/sdk/errorutil"
-	"github.com/0xOnah/bank/internal/transport/sdk/middleware"
 	"github.com/gin-gonic/gin"
+	"github.com/iamonah/bank/internal/models"
+	"github.com/iamonah/bank/internal/sdk/auth"
+	"github.com/iamonah/bank/internal/sdk/util"
+	"github.com/iamonah/bank/internal/service"
+	"github.com/iamonah/bank/internal/transport/sdk/errorutil"
+	"github.com/iamonah/bank/internal/transport/sdk/middleware"
 )
 
 type AccountService interface {
-	CreateAccount(ctx context.Context, input entity.CreateAccountInput) (*entity.Account, error)
-	GetAccountByID(ctx context.Context, username string, id int64) (*entity.Account, error)
-	ListAccount(ctx context.Context, arg entity.ListAccountInput) ([]*entity.Account, error)
+	CreateAccount(ctx context.Context, input models.CreateAccountInput) (*models.Account, error)
+	GetAccountByID(ctx context.Context, username string, id int64) (*models.Account, error)
+	ListAccount(ctx context.Context, arg models.ListAccountInput) ([]*models.Account, error)
 }
 type AccountHandler struct {
 	accSvc AccountService
@@ -48,7 +48,7 @@ func (a *AccountHandler) CreateAccount(ctx *gin.Context) {
 	}
 	payload := ctx.MustGet(middleware.AuthorizationPayLoadKey).(*auth.Payload)
 
-	account, err := a.accSvc.CreateAccount(ctx, entity.CreateAccountInput{
+	account, err := a.accSvc.CreateAccount(ctx, models.CreateAccountInput{
 		Owner:    payload.Username,
 		Currency: req.Currency,
 		Balance:  0,
@@ -125,7 +125,7 @@ func (a *AccountHandler) listAccount(ctx *gin.Context) {
 	}
 
 	payload := ctx.MustGet(middleware.AuthorizationPayLoadKey).(*auth.Payload)
-	accounts, err := a.accSvc.ListAccount(ctx.Request.Context(), entity.ListAccountInput{
+	accounts, err := a.accSvc.ListAccount(ctx.Request.Context(), models.ListAccountInput{
 		User:   payload.Username,
 		Limit:  int32(arg.PageSize),
 		Offset: int32(arg.PageID-1) * int32(arg.PageSize),
@@ -136,7 +136,7 @@ func (a *AccountHandler) listAccount(ctx *gin.Context) {
 	}
 
 	if len(accounts) == 0 {
-		ctx.JSON(http.StatusOK, []entity.Account{})
+		ctx.JSON(http.StatusOK, []models.Account{})
 		return
 	}
 

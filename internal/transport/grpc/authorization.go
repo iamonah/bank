@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/0xOnah/bank/internal/sdk/auth"
+	"github.com/iamonah/bank/internal/sdk/auth"
 	"google.golang.org/grpc/metadata"
 )
 
@@ -15,7 +15,7 @@ const (
 	authorizationType   = "bearer"
 )
 
-func (us *UserHandler) authenication(ctx context.Context) (*auth.Payload, error) {
+func (us *UserHandler) authentication(ctx context.Context) (*auth.Payload, error) {
 	md, ok := metadata.FromIncomingContext(ctx)
 	if !ok {
 		return nil, fmt.Errorf("missing metadata")

@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/0xOnah/bank/internal/sdk/auth"
-	"github.com/0xOnah/bank/internal/sdk/util"
 	"github.com/gin-gonic/gin"
+	"github.com/iamonah/bank/internal/sdk/auth"
+	"github.com/iamonah/bank/internal/sdk/util"
 )
 
 const (

@@ -5,8 +5,8 @@ import (
 	"errors"
 	"net"
 
-	"github.com/0xOnah/bank/internal/sdk/netutil"
-	"github.com/0xOnah/bank/internal/sdk/validator"
+	"github.com/iamonah/bank/internal/sdk/netutil"
+	"github.com/iamonah/bank/internal/sdk/validator"
 	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"

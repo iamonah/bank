@@ -148,7 +148,7 @@ const file_rpc_update_user_proto_rawDesc = "" +
 	"\t_passwordB\b\n" +
 	"\x06_email\"2\n" +
 	"\x12UpdateUserResponse\x12\x1c\n" +
-	"\x04user\x18\x01 \x01(\v2\b.pb.UserR\x04userB\x1bZ\x19github.com/0xOnah/bank/pbb\x06proto3"
+	"\x04user\x18\x01 \x01(\v2\b.pb.UserR\x04userB\x1cZ\x1agithub.com/iamonah/bank/pbb\x06proto3"
 
 var (
 	file_rpc_update_user_proto_rawDescOnce sync.Once

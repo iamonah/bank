@@ -11,20 +11,20 @@ import (
 	"testing"
 	"time"
 
-	"github.com/0xOnah/bank/internal/config"
-	mockdb "github.com/0xOnah/bank/internal/db/mock"
-	"github.com/0xOnah/bank/internal/db/repo"
-	"github.com/0xOnah/bank/internal/entity"
-	"github.com/0xOnah/bank/internal/sdk/auth"
-	"github.com/0xOnah/bank/internal/sdk/util"
-	"github.com/0xOnah/bank/internal/service"
-	httptransport "github.com/0xOnah/bank/internal/transport/http"
+	"github.com/iamonah/bank/internal/config"
+	mockdb "github.com/iamonah/bank/internal/db/mock"
+	"github.com/iamonah/bank/internal/db/repo"
+	"github.com/iamonah/bank/internal/models"
+	"github.com/iamonah/bank/internal/sdk/auth"
+	"github.com/iamonah/bank/internal/sdk/util"
+	"github.com/iamonah/bank/internal/service"
+	httptransport "github.com/iamonah/bank/internal/transport/http"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
 )
 
-func randomAccount() *entity.Account {
-	return &entity.Account{
+func randomAccount() *models.Account {
+	return &models.Account{
 		ID:       util.RandomInt(1, 1000),
 		Owner:    util.RandomOwner(),
 		Balance:  util.RandomMoney(),
@@ -32,10 +32,10 @@ func randomAccount() *entity.Account {
 	}
 }
 
-func requireBodyMatch(t *testing.T, body *bytes.Buffer, account *entity.Account) {
+func requireBodyMatch(t *testing.T, body *bytes.Buffer, account *models.Account) {
 	t.Helper()
 
-	// var got entity.Account
+	// var got models.Account
 	got := body.Bytes()
 	data, err := json.Marshal(account)
 	require.NoError(t, err)
